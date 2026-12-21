@@ -1,103 +1,52 @@
-# 📌 Sistema de Cadastro de Pessoas -- Java (POO)
+# Sistema de Cadastro de Pessoas
 
-Projeto simples desenvolvido para praticar **lógica de programação**,
-**Programação Orientada a Objetos (POO)** e manipulação de coleções em
-Java, sem uso de frameworks ou banco de dados.
+Programa de terminal em Java para cadastrar, listar e remover pessoas. Foi feito para praticar programação orientada a objetos e coleções, sem framework e sem banco de dados: os cadastros ficam na memória enquanto o programa roda.
 
-## 🎯 Objetivo
+![Menu do sistema e o cadastro de uma pessoa](docs/img/cadastro.png)
 
-Treinar conceitos fundamentais:
+<details>
+<summary>Mais telas</summary>
 
--   Classes e objetos\
--   Encapsulamento (getters e setters com validação)\
--   Construtores\
--   Listas (`ArrayList`)\
--   Estruturas de repetição e condição (`for`, `if/else`)\
--   Métodos com retorno\
--   Organização básica de um sistema em camadas simples
+![Listagem das pessoas cadastradas](docs/img/listagem.png)
 
-------------------------------------------------------------------------
+![Erro ao informar um e-mail sem arroba](docs/img/validacao.png)
 
-## 🚀 Funcionalidades
+</details>
 
-✔ Cadastrar pessoa\
-✔ Listar todas as pessoas cadastradas\
-✔ Buscar pessoa por CPF\
-✔ Remover pessoa por CPF\
-✔ Validações básicas nos atributos
+## Stack
 
-------------------------------------------------------------------------
+Java puro, com `ArrayList` para guardar os cadastros e `Scanner` para ler o teclado.
 
-## 🧱 Estrutura do Projeto
+## Funcionalidades
 
-    src/
-     ├── Model/
-     │     └── Pessoa.java
-     ├── SistemaCadastro.java
-     └── Main.java
+- Cadastrar pessoa, sem aceitar CPF repetido
+- Listar as pessoas cadastradas
+- Remover pessoa pelo CPF
+- Validar os campos: nome, CPF e telefone não podem ficar vazios, o e-mail precisa ter `@` e a idade precisa ser maior que zero
 
-### Classe Pessoa
+## Estrutura
 
--   Representa a entidade principal\
--   Contém validações nos setters\
--   Método que retorna os dados formatados
-
-### Classe SistemaCadastro
-
--   Gerencia a lista de pessoas\
--   Regras de negócio:
-    -   Não permite CPF duplicado\
-    -   Busca e remoção por CPF\
-    -   Exibição dos registros
-
-### Classe Main
-
--   Simula o uso do sistema\
--   Cria objetos e chama as funcionalidades
-
-------------------------------------------------------------------------
-
-## ▶ Como executar
-
-1.  Clone o repositório
-
-``` bash
-git clone <seu-repositorio>
+```
+src/
+  Model/Pessoa.java       a pessoa e as validações nos setters
+  SistemaCadastro.java    a lista e as regras de cadastro, busca e remoção
+  Main.java               o menu no terminal
 ```
 
-2.  Compile o projeto
+## Como rodar localmente
 
-``` bash
-javac Main.java
+Você precisa do JDK.
+
+```bash
+git clone https://github.com/vsalescode/sistema-cadastro-poo-java.git
+cd sistema-cadastro-poo-java
+javac -d out src/Main.java src/SistemaCadastro.java src/Model/Pessoa.java
+java -cp out Main
 ```
 
-3.  Execute
+## Limitações e próximos passos
 
-``` bash
-java Main
-```
-
-------------------------------------------------------------------------
-
-## 📚 Conceitos praticados
-
--   Programação Orientada a Objetos\
--   Encapsulamento\
--   Tratamento de exceções\
--   Manipulação de listas\
--   Boas práticas básicas de Java
-
-------------------------------------------------------------------------
-
-## 🔧 Possíveis melhorias futuras
-
--   Persistência em arquivo\
--   Validação real de CPF\
--   Interface gráfica\
--   Integração com banco de dados
-
-------------------------------------------------------------------------
-
-## 👨‍💻 Autor
-@vsalescode
-Projeto criado para fins de estudo e evolução na linguagem Java.
+- A opção 3 (buscar por CPF) encontra a pessoa, mas ainda não imprime os dados dela
+- Salvar os cadastros em arquivo ou banco de dados
+- Validar o CPF de verdade
+- Interface gráfica
